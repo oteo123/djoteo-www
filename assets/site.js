@@ -91,6 +91,11 @@
   document.querySelectorAll('.vid video').forEach(v => v.addEventListener('click', () => { const b = v.nextElementSibling; if (b && b.classList.contains('vplay')) b.click(); }));
 
   // video players: the thumbnail turns into the YouTube player on click, so pages stay fast until someone presses play
+  // the SoundCloud set works the same way: its cover turns into the SoundCloud player on click
+  document.querySelectorAll('.video[data-sc]').forEach(v => v.querySelector('.play').addEventListener('click', () => {
+    const f = document.createElement('iframe'); f.src = v.dataset.sc; f.title = v.querySelector('.play').getAttribute('aria-label').replace(/^Play /, '');
+    f.allow = 'autoplay; encrypted-media'; v.innerHTML = ''; v.appendChild(f);
+  }));
   document.querySelectorAll('.video[data-yt]').forEach(v => v.querySelector('.play').addEventListener('click', () => {
     const f = document.createElement('iframe');
     f.src = `https://www.youtube-nocookie.com/embed/${v.dataset.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;

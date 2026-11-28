@@ -7,7 +7,7 @@
   --display:"Archivo Narrow","Arial Narrow",sans-serif;--body:Archivo,system-ui,sans-serif;
   --h1:clamp(72px,12vw,180px);--h2:clamp(34px,4vw,56px);--h3:24px;--gut:40px;--max:1240px;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+
 body{margin:0;background:var(--bg);color:var(--fg);font:400 18px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
@@ -54,11 +54,11 @@ p{margin:0}
 .hero-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px;align-items:center;padding-top:40px;padding-bottom:56px}
 .hero-ph{overflow:hidden;background:var(--raise);height:min(max(68svh,520px),760px)}
 .hero-ph img{width:100%;height:100%;object-fit:cover}
-.hero-copy{padding-bottom:8px}
+
 .hero h1{margin-left:-.04em}
 .room-hero .hero-ph{height:min(max(64svh,520px),680px)}
 .room-hero .hero-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
-.hero-copy{container-type:inline-size}
+.hero-copy{padding-bottom:8px;container-type:inline-size}
 .room-h1{font-size:min(96px,calc(100cqi / (var(--len) * .62)));line-height:.9;overflow-wrap:normal;hyphens:none}
 .q.big{border:0;padding:0;max-width:900px}
 .q.big blockquote{font:500 clamp(28px,3vw,40px)/1.25 var(--body);letter-spacing:-.015em}
@@ -272,7 +272,7 @@ p{margin:0}
   .rcs,.rcs.small{grid-template-columns:1fr}.rc.pc,.rc.pc:nth-child(-n+2){grid-column:auto}
   .hero-grid{margin:0;padding:0 0 48px;max-width:none}.hero-ph,.room-hero .hero-ph{height:auto;aspect-ratio:4/5}.hero-copy{padding:0 var(--gut)}
   .sets a{grid-template-columns:1fr auto}}
-html{overflow-x:clip}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
 .setimg{margin-top:16px}.setimg .ph.wide img{aspect-ratio:16/9}
 .hl:first-child{grid-column:span 2}
 .hl:first-child h3{font-size:clamp(56px,6vw,96px)}
@@ -350,7 +350,7 @@ html{overflow-x:clip}
 
 /* hero text block: one left edge, paragraph no wider than the title */
 .hero h1{margin-left:0}
-.logo-h1{margin:0;line-height:0}
+
 .logo-h1 img{width:min(420px,100%);height:auto;margin-left:-6px}
 @media (max-width:700px){.logo-h1 img{width:70vw}}
 .top .brand img{height:34px;width:auto;display:block}
@@ -379,7 +379,7 @@ html{overflow-x:clip}
 
 /* ---- life: header video, 3D logo, spinning koi, booth photo strip, gold (2026-11-17) ---- */
 .hero-ph video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.logo-h1{position:relative}
+.logo-h1{margin:0;line-height:0;position:relative}
 .logo-h1 .logo3d{display:block;width:min(500px,100%);height:auto;aspect-ratio:840/438;margin-left:-14px;mix-blend-mode:screen}
 .logo-h1 .logo2d{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .label-logo .koi{display:block;width:100%;max-width:520px;height:auto;aspect-ratio:1;margin:0 auto;mix-blend-mode:screen}
@@ -498,7 +498,6 @@ html.js .rot.on .rot-slide.cur{opacity:1;visibility:visible;transition:opacity .
 .hl-vids:has(>.vid:nth-child(5):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:760px){.hl-vids:has(>.vid:nth-child(5):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.hl-vids>.vid:first-child:nth-last-child(odd):not(:only-child){grid-column:1/-1}}  /* 5 highlights: 3+2 on desktop; odd count on a phone: the first plays full width, so none sits alone (2026-11-27) */
 @media (min-width:761px){.watch .vids.tall:has(>.vid:nth-child(3):last-child),.watch .vids.tall:has(>.vid:nth-child(5):last-child){grid-template-columns:repeat(3,minmax(0,240px))}}  /* 3 or 5 night videos: 3 across, so none sits alone (2026-11-27) */
 
-
 /* Night media standard (2026-11-27): identical tiles everywhere. 3 across beside the date on desktop, 2 across on tablet and phone. */
 .night-media{display:grid;gap:16px;align-content:start;min-width:0}
 .media-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -549,3 +548,7 @@ h1,h2,h3{text-wrap:balance}
 .terms dt{color:var(--accent);text-transform:uppercase}
 .room-h1{font-size:min(clamp(52px,6.6vw,96px),calc(100cqi / (var(--len) * .62)))}  /* same title scale as every other page; long names still shrink so no word breaks */
 @media (max-width:760px){.vplay{left:8px;bottom:8px;width:36px;height:36px}.vplay .pbtn{width:36px;height:36px;margin:-18px 0 0 -18px}.vplay .pbtn::after{left:14px;top:11px;border-width:7px 0 7px 11px}}
+/* Set covers use the same small round play button as every other video (2026-11-28), top right: never on a face, never on the words in the YouTube covers */
+.video .pbtn{left:auto;right:12px;top:12px;width:52px;height:52px;margin:0}
+.video .pbtn::after{left:21px;top:16px;border-width:10px 0 10px 16px}
+@media (max-width:760px){.video .pbtn{right:8px;top:8px;width:36px;height:36px;margin:0}.video .pbtn::after{left:14px;top:11px;border-width:7px 0 7px 11px}}
