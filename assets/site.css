@@ -520,6 +520,8 @@ html.js .rot.on .rot-slide.cur{opacity:1;visibility:visible;transition:opacity .
 .grid3 .card .ph.type span{font-family:var(--disp,inherit);text-transform:uppercase;font-size:28px;line-height:1;color:var(--mute)}
 .svc-links{margin-top:40px;font-size:17px;color:var(--mute)}
 
+@media (min-width:761px){.grid3.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.grid3.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:48px 20px}.grid3.five .card h3{font-size:clamp(17px,1.6vw,22px)}.grid3.five .card p{font-size:14px}.grid3.five .card p span{white-space:nowrap}.grid3.five .ph.type{padding:16px}.grid3.five .ph.type span{font-size:22px}}
 @media (max-width:760px){.grid3{grid-template-columns:1fr;gap:40px}}
 
 /* Polish (2026-11-28): balanced headings, visible hover on text links, 44px touch targets on phones */
