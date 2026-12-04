@@ -947,6 +947,11 @@ figcaption {
   row-gap: 56px;
 }
 
+/* An odd number of quotes: the last one runs the full row instead of sitting alone in half of it */
+.praise > .q:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .cols2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1172,12 +1177,6 @@ figcaption {
   .svc-ph img {
     filter: none;
   }
-}
-
-.svc-links {
-  margin-top: 40px;
-  font-size: 17px;
-  color: var(--mute);
 }
 
 
@@ -2529,6 +2528,28 @@ html.js .rot.on .rot-slide.cur {
   border-bottom: 2px solid transparent;
 }
 
+/* The running request: pinned to the right end of the bar once something is added */
+.tabs a.req {
+  position: sticky;
+  right: 0;
+  margin-left: auto;
+  padding-left: 20px;
+  background: var(--bg);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tabs a.req[hidden] {
+  display: none;
+}
+
+.tabs a.req:hover {
+  color: var(--accent);
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .tabs a.on,
 .tabs a:hover {
   color: var(--fg);
@@ -2740,7 +2761,7 @@ html.js .rot.on .rot-slide.cur {
     display: grid;
     grid-template-columns: calc((100% - 16px)/2) minmax(0,1fr);
     column-gap: 16px;
-    align-content: start;
+    align-content: center;
   }
 
   .gear-grid > .gear:last-child:nth-child(odd) .ph {
@@ -2751,7 +2772,7 @@ html.js .rot.on .rot-slide.cur {
   }
 
   .gear-grid > .gear:last-child:nth-child(odd) h3 {
-    margin-top: 0;
+    margin-top: 20px;
   }
 }
 

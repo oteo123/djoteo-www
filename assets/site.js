@@ -279,11 +279,13 @@
   const money = (n) => '$' + n.toLocaleString('en-US');
   const esc = (x) =>
     String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const reqEl = document.querySelector('[data-req]');
   const render = () => {
     if (!cartEl) return;
     if (!cart.size) {
       cartEl.innerHTML = '<p class="muted">Nothing added yet. Use Add on a package or a piece of gear.</p>';
       totalEl.textContent = '';
+      if (reqEl) reqEl.hidden = true;
       return;
     }
     cartEl.innerHTML = '';
@@ -309,6 +311,13 @@
       cartEl.appendChild(row);
     });
     totalEl.innerHTML = `${money(total)} <span>per night, before delivery beyond ${totalEl.dataset.radius} miles</span>`;
+    // the running request stays in view in the category bar, and links down to the list
+    if (reqEl) {
+      let count = 0;
+      cart.forEach((v) => (count += v.qty));
+      reqEl.textContent = `Request (${count}) · ${money(total)}`;
+      reqEl.hidden = false;
+    }
   };
   const add = (img, qty) => {
     const g = gearIndex[img];
@@ -339,7 +348,7 @@
   );
 
   // category tabs follow the scroll
-  const tabs = [...document.querySelectorAll('.tabs a')];
+  const tabs = [...document.querySelectorAll('.tabs a:not(.req)')];
   if (tabs.length && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(
       (es) =>
