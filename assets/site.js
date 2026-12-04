@@ -372,7 +372,13 @@
       (es) =>
         es.forEach((en) => {
           if (en.isIntersecting)
-            tabs.forEach((t) => t.classList.toggle('on', t.getAttribute('href') === '#' + en.target.id));
+            tabs.forEach((t) => {
+              const on = t.getAttribute('href') === '#' + en.target.id;
+              t.classList.toggle('on', on);
+              // on a phone the bar scrolls sideways: bring the current category to its start, clear of the request link
+              const bar = t.parentElement;
+              if (on && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: t.offsetLeft - tabs[0].offsetLeft });
+            });
         }),
       { rootMargin: '-45% 0px -50% 0px' },
     );
@@ -384,11 +390,38 @@
 
   // forms
   // booking form: no past dates; a service page's Book button pre-selects its event type (?type=...)
-  const bd = document.getElementById('b-date');
-  if (bd) {
+  document.querySelectorAll('#b-date, #r-date').forEach((d) => {
     const t = new Date();
-    bd.min = new Date(t.getTime() - t.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  }
+    d.min = new Date(t.getTime() - t.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  });
+  // what is wrong with one field, in words; '' when it is fine
+  const problem = (f) => {
+    if (f.required && !f.value.trim()) return 'Required.';
+    if (f.checkValidity()) return '';
+    if (f.type === 'email') return 'Enter a valid email address.';
+    if (f.type === 'url') return 'Enter the full link, starting with https://';
+    if (f.type === 'date') return 'Choose today or a later date.';
+    if (f.type === 'number') return 'Enter a number of 1 or more.';
+    return 'Check this field.';
+  };
+  // marks a field right or wrong and writes the reason under it, tied to the field for screen readers
+  const mark = (f) => {
+    const msg = problem(f),
+      box = f.closest('.f');
+    f.setAttribute('aria-invalid', String(!!msg));
+    if (!box || !f.id) return msg;
+    let note = box.querySelector('.err');
+    if (msg && !note) {
+      note = document.createElement('span');
+      note.className = 'err';
+      note.id = f.id + '-err';
+      box.appendChild(note);
+      f.setAttribute('aria-describedby', note.id);
+    }
+    if (note) note.textContent = msg;
+    box.classList.toggle('bad', !!msg);
+    return msg;
+  };
   const bt = document.getElementById('b-type'),
     want = new URLSearchParams(location.search).get('type');
   if (bt && want)
@@ -397,23 +430,23 @@
     });
   document.querySelectorAll('form[data-web3]').forEach((form) => {
     const status = form.querySelector('.status'),
-      submit = form.querySelector('[type=submit]');
+      submit = form.querySelector('[type=submit]'),
+      fields = [...form.querySelectorAll('.f input, .f select, .f textarea')];
+    // a field that was marked wrong clears as soon as it is put right
+    form.addEventListener('input', (ev) => {
+      if (ev.target.getAttribute('aria-invalid') !== 'true') return;
+      mark(ev.target);
+      if (!form.querySelector('[aria-invalid=true]') && status.classList.contains('err')) status.textContent = '';
+    });
     form.addEventListener('submit', async (ev) => {
       ev.preventDefault();
       let bad = null;
-      form.querySelectorAll('[required]').forEach((f) => {
-        const ok = f.value.trim() && f.checkValidity();
-        f.setAttribute('aria-invalid', String(!ok));
-        const box = f.closest('.f');
-        if (box) {
-          box.classList.toggle('bad', !ok);
-          box.dataset.err = f.value.trim() ? 'Enter a valid email address.' : 'Required.';
-        }
-        if (!ok && !bad) bad = f;
+      fields.forEach((f) => {
+        if (mark(f) && !bad) bad = f;
       });
       if (bad) {
         status.className = 'status err';
-        status.textContent = bad.type === 'email' ? 'Enter a valid email address.' : 'Fill in the highlighted fields.';
+        status.textContent = 'Fill in the highlighted fields.';
         bad.focus();
         return;
       }

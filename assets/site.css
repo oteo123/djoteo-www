@@ -434,6 +434,7 @@ figcaption {
 
   .rot .rot-dots button {
     height: 44px;
+    width: 44px;
   }
 
   .rot .rot-dots button::before {
@@ -1035,6 +1036,12 @@ figcaption {
   .grid3.five .card h3 {
     font-size: 18px;
     margin-top: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  /* the name-only tile (no photo) scales its name with the tile, down to the narrowest phones */
+  .grid3.five .card .ph.type span {
+    font-size: clamp(15px,5.6vw,22px);
   }
 
   .grid3.five .card p {
@@ -1671,10 +1678,13 @@ html.js .rot.on .rot-slide.cur {
 }
 
 /* The reason sits under the field itself, so it is on screen wherever the form is scrolled */
-.f.bad::after {
-  content: attr(data-err);
+.f .err {
   font-size: 14px;
   color: #ff8a8a;
+}
+
+.f .err:empty {
+  display: none;
 }
 
 /* The submit row is a field (.f) laid out sideways; keep it after .f. */
@@ -2569,6 +2579,10 @@ html.js .rot.on .rot-slide.cur {
   background: var(--bg);
   color: var(--accent);
   font-weight: 600;
+}
+
+.tabs {
+  scroll-padding-right: 170px;
 }
 
 .tabs a.req[hidden] {
