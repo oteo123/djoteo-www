@@ -560,3 +560,7 @@ h1,h2,h3{text-wrap:balance}
 .lead,.prose p,blockquote,figcaption,.hero-copy p{text-wrap:pretty}
 /* Phone: the gold link keeps its 44px tap height, but the underline sits right under the words as on desktop */
 @media (max-width:760px){.more{border-bottom:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}}
+.brief{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px;align-items:start}
+.brief .prose p{font-size:clamp(20px,1.75vw,25px);line-height:1.45;max-width:32em;color:var(--fg)}
+.brief .list .li{padding:24px 0}.brief .list .li:first-child{padding-top:0;border-top:0}
+@media (max-width:1080px){.brief{grid-template-columns:1fr;gap:40px}}
