@@ -220,6 +220,24 @@
     }); // the menu button is gone above 1080px: never leave the sheet open with scrolling locked
   }
 
+  // clip cover frames load as the clip nears the screen (build.py puts each address in data-poster)
+  const frames = [...document.querySelectorAll('video[data-poster]')];
+  const showFrame = (v) => {
+    v.poster = v.dataset.poster;
+  };
+  if ('IntersectionObserver' in window) {
+    const near = new IntersectionObserver(
+      (es) =>
+        es.forEach((en) => {
+          if (!en.isIntersecting) return;
+          showFrame(en.target);
+          near.unobserve(en.target);
+        }),
+      { rootMargin: '800px 0px' },
+    );
+    frames.forEach((v) => near.observe(v));
+  } else frames.forEach(showFrame);
+
   // page videos: one clean play button everywhere (2026-11-28); the browser's own controls appear once it plays
   document.querySelectorAll('.vplay').forEach((btn) =>
     btn.addEventListener('click', () => {
