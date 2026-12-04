@@ -415,6 +415,42 @@ figcaption {
   color: var(--accent);
 }
 
+/* Phone: every control is at least 44px tall to the finger. The clip play button keeps its drawn size
+   and gets a wider invisible touch area. */
+@media (max-width: 760px) {
+  .reach {
+    row-gap: 0;
+  }
+
+  .reach a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .btn.sm {
+    height: 44px;
+  }
+
+  .rot .rot-dots button {
+    height: 44px;
+  }
+
+  .rot .rot-dots button::before {
+    top: 21px;
+  }
+
+  .rot .rot-dots {
+    margin-top: 18px;
+  }
+
+  .vplay::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
+}
+
 
 /* ==========================================================================
    6. Header and navigation
