@@ -941,6 +941,24 @@ figcaption {
   }
 }
 
+/* Phone: the ten residencies sit two across, so the list is five rows, not ten screens */
+@media (max-width: 760px) {
+  .grid3.five {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 32px 12px;
+  }
+
+  .grid3.five .card h3 {
+    font-size: 18px;
+    margin-top: 12px;
+  }
+
+  .grid3.five .card p {
+    font-size: 14px;
+    margin-top: 4px;
+  }
+}
+
 /* Photo frame */
 .ph {
   overflow: hidden;
@@ -1654,6 +1672,14 @@ html.js .rot.on .rot-slide.cur {
   grid-column: span 2;
 }
 
+/* Phone: the venue and year under a headliner stay on fewer lines */
+@media (max-width: 700px) {
+  .hl p {
+    font-size: 14px;
+    margin-top: 8px;
+  }
+}
+
 .hl:first-child h3 {
   font-size: clamp(56px,6vw,96px);
 }
@@ -1783,6 +1809,26 @@ html.js .rot.on .rot-slide.cur {
 
   .rcs.small.two-col {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Phone: venue rows are compact, so the full list reads as a list */
+@media (max-width: 700px) {
+  .rcs.small {
+    gap: 8px;
+  }
+
+  .rc.sm {
+    padding: 14px 16px;
+  }
+
+  .rc.sm h3 {
+    font-size: 19px;
+  }
+
+  .rc.sm p {
+    font-size: 15px;
+    margin-top: 4px;
   }
 }
 
