@@ -76,7 +76,7 @@
   if ('ResizeObserver' in window) { const ro = new ResizeObserver(es => es.forEach(e => place(e.target))); faces.forEach(i => ro.observe(i)); }
   const btn = document.querySelector('.menu-btn'), sheet = document.getElementById('sheet');
   if (btn && sheet) {
-    const set = open => { sheet.hidden = !open; btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? 'Close' : 'Menu'; document.body.style.overflow = open ? 'hidden' : ''; };
+    const set = open => { sheet.hidden = !open; btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? 'Close' : 'Menu'; document.body.style.overflow = open ? 'hidden' : ''; document.body.classList.toggle('menu-open', open); };
     btn.addEventListener('click', () => set(sheet.hidden));
     sheet.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
     addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) { set(false); btn.focus(); } });

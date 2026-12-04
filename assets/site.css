@@ -537,6 +537,17 @@ figcaption {
   border-bottom: 1px solid var(--line);
 }
 
+/* Menu open: the sheet has its own booking button, so the one in the bar steps aside
+   (kept in the layout, so the Close button does not move). */
+.menu-open .top .btn {
+  visibility: hidden;
+}
+
+.menu-btn {
+  min-width: 48px;
+  text-align: right;
+}
+
 /* The menu button is gone above 1080px, so the sheet can never stay open. */
 @media (min-width: 1081px) {
   .sheet {
