@@ -963,6 +963,30 @@ figcaption {
   margin-top: 20px;
 }
 
+/* A category with one gig: the card runs the full row, photo beside its title, so it never sits alone in half a grid */
+@media (min-width: 761px) {
+  .grid2 > .card:only-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+  }
+
+  .grid2 > .card:only-child .ph {
+    grid-row: 1 / span 2;
+  }
+
+  .grid2 > .card:only-child h3 {
+    align-self: end;
+    margin-top: 0;
+    font-size: clamp(28px,2.6vw,40px);
+  }
+
+  .grid2 > .card:only-child p {
+    align-self: start;
+  }
+}
+
 .card p {
   color: var(--mute);
   font-size: 17px;
@@ -1545,8 +1569,16 @@ html.js .rot.on .rot-slide.cur {
   border-color: var(--accent);
 }
 
-.f [aria-invalid=true] {
+.f [aria-invalid=true],
+.f [aria-invalid=true]:focus {
   border-color: #e5484d;
+}
+
+/* The reason sits under the field itself, so it is on screen wherever the form is scrolled */
+.f.bad::after {
+  content: attr(data-err);
+  font-size: 14px;
+  color: #ff8a8a;
 }
 
 /* The submit row is a field (.f) laid out sideways; keep it after .f. */
@@ -1603,7 +1635,7 @@ html.js .rot.on .rot-slide.cur {
   padding: 28px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: flex-start;
   min-height: 200px;
 }
 

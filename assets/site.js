@@ -153,7 +153,7 @@
     form.addEventListener('submit', async ev => {
       ev.preventDefault();
       let bad = null;
-      form.querySelectorAll('[required]').forEach(f => { const ok = f.value.trim() && f.checkValidity(); f.setAttribute('aria-invalid', String(!ok)); if (!ok && !bad) bad = f; });
+      form.querySelectorAll('[required]').forEach(f => { const ok = f.value.trim() && f.checkValidity(); f.setAttribute('aria-invalid', String(!ok)); const box = f.closest('.f'); if (box) { box.classList.toggle('bad', !ok); box.dataset.err = f.value.trim() ? 'Enter a valid email address.' : 'Required.'; } if (!ok && !bad) bad = f; });
       if (bad) { status.className = 'status err'; status.textContent = bad.type === 'email' ? 'Enter a valid email address.' : 'Fill in the highlighted fields.'; bad.focus(); return; }
       if (form.hasAttribute('data-rentals')) {
         if (!cart.size) { status.className = 'status err'; status.textContent = 'Add at least one package or piece of gear first.'; return; }
