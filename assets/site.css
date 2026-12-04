@@ -862,6 +862,38 @@ figcaption {
   order: -1;
 }
 
+/* Phone: the facts read as rows, label left and value right, the same on every page
+   (side by side they wrapped differently from page to page) */
+@media (max-width: 700px) {
+  .facts {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    width: 100%;
+  }
+
+  .facts div {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .facts div:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .facts div:last-child {
+    padding-bottom: 0;
+  }
+
+  .facts dd {
+    text-align: right;
+  }
+}
+
 .list-facts {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -896,7 +928,7 @@ figcaption {
   }
 
   .facts {
-    gap: 20px 32px;
+    gap: 0;
   }
 
   .list-facts {
@@ -2991,9 +3023,10 @@ html.js .rot.on .rot-slide.cur {
 }
 
 @media (max-width: 700px) {
+  /* the left column holds the longer labels, so it is the wider one and nothing wraps */
   .foot-top {
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
+    grid-template-columns: minmax(0,5fr) minmax(0,4fr);
+    gap: 32px 20px;
   }
 
   .foot-top > div:first-child {
