@@ -2904,6 +2904,9 @@ html.js .rot.on .rot-slide.cur {
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
+  /* a hairline edge, so a black cover does not dissolve into the page */
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
   transition: transform .6s cubic-bezier(.2,.7,.2,1);
 }
 
