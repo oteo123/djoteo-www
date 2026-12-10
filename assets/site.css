@@ -505,6 +505,8 @@ figcaption {
   letter-spacing: .08em;
   text-transform: uppercase;
   padding: 14px 0;
+  min-width: 48px;
+  text-align: right;
 }
 
 /* Tablet and phone: the links move into the menu sheet; the booking button
@@ -578,11 +580,6 @@ figcaption {
    (kept in the layout, so the Close button does not move). */
 .menu-open .top .btn {
   visibility: hidden;
-}
-
-.menu-btn {
-  min-width: 48px;
-  text-align: right;
 }
 
 /* The menu button is gone above 1080px, so the sheet can never stay open. */
@@ -2201,8 +2198,8 @@ html.js .rot.on .rot-slide.cur {
 }
 
 
-/* Night media: identical tiles everywhere. Three across beside the date on
-   desktop, two across on tablet and phone. */
+/* Venue media: identical tiles everywhere, each with its date underneath.
+   Four across on desktop, three on tablet, two on phone. */
 .night-media {
   display: grid;
   gap: 16px;
@@ -2212,13 +2209,17 @@ html.js .rot.on .rot-slide.cur {
 
 .media-grid {
   display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 16px;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 32px 16px;
 }
 
 .media-grid > * {
   margin: 0;
   min-width: 0;
+}
+
+.media-grid .ph {
+  background: none;
 }
 
 .photos-grid img {
@@ -2236,9 +2237,15 @@ html.js .rot.on .rot-slide.cur {
   background: #000;
 }
 
-.vids-grid figcaption {
-  margin-top: 8px;
+.media-grid figcaption {
+  margin-top: 10px;
   font-size: 14px;
+}
+
+.media-grid figcaption a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .night-film {
@@ -2257,7 +2264,14 @@ html.js .rot.on .rot-slide.cur {
 
 @media (max-width: 1080px) {
   .media-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .media-grid {
     grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 24px 12px;
   }
 }
 
@@ -2560,6 +2574,7 @@ html.js .rot.on .rot-slide.cur {
   border-bottom: 1px solid var(--line);
   margin-bottom: 56px;
   scrollbar-width: none;
+  scroll-padding-right: 170px;
 }
 
 .tabs a {
@@ -2579,10 +2594,6 @@ html.js .rot.on .rot-slide.cur {
   background: var(--bg);
   color: var(--accent);
   font-weight: 600;
-}
-
-.tabs {
-  scroll-padding-right: 170px;
 }
 
 .tabs a.req[hidden] {
