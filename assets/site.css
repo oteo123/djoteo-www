@@ -2086,6 +2086,13 @@ html.js .rot.on .rot-slide.cur {
   display: block;
 }
 
+/* Tablet: the columns stack, so the photo keeps its desktop size instead of filling the screen */
+@media (min-width: 701px) and (max-width: 1080px) {
+  .night-head .ph {
+    max-width: 440px;
+  }
+}
+
 /* Every night and the highlights block share one rhythm: one-line dates at
    one size, and the same compact spacing. */
 .sec.night {
@@ -2198,9 +2205,10 @@ html.js .rot.on .rot-slide.cur {
     width: 100%;
   }
 
+  /* one column, never wider than a phone screen, so a tall clip stays on one screen at in-between widths */
   .watch .vids.tall:has(.vid + .vid),
   .watch .vids.tall {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0,380px);
   }
 }
 
