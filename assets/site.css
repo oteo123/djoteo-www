@@ -3089,6 +3089,20 @@ html.js .rot.on .rot-slide.cur {
    ========================================================================== */
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Page to page: a short cross-fade where the browser supports it, while the top bar stays in place */
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: .22s;
+  }
+
+  .top {
+    view-transition-name: top-bar;
+  }
+
   /* Scroll reveal */
   html.js .rv {
     opacity: 0;
