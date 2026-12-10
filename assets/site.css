@@ -64,6 +64,13 @@
   --h1: clamp(72px,12vw,180px);
   --h2: clamp(34px,4vw,56px);
   --h3: 24px;
+  /* Running text: one scale. label = capitals on buttons and links, small = captions and form labels,
+     text = secondary copy, body = paragraphs, lead = intros. */
+  --t-label: 13px;
+  --t-small: 14px;
+  --t-text: 16px;
+  --t-body: 18px;
+  --t-lead: 20px;
   --gut: 40px;
   --max: 1240px;
   color-scheme: dark;
@@ -95,7 +102,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font: 400 18px/1.6 var(--body);
+  font: 400 var(--t-body)/1.6 var(--body);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -177,7 +184,7 @@ figcaption {
 }
 
 .kicker {
-  font: 600 13px/1 var(--body);
+  font: 600 var(--t-label)/1 var(--body);
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--accent);
@@ -248,7 +255,7 @@ figcaption {
 }
 
 .head-note {
-  font-size: 17px;
+  font-size: var(--t-body);
   max-width: 420px;
   text-align: right;
 }
@@ -307,7 +314,7 @@ figcaption {
   align-items: center;
   gap: 16px;
   margin-top: 28px;
-  font-size: 15px;
+  font-size: var(--t-text);
 }
 
 
@@ -326,7 +333,7 @@ figcaption {
   background: var(--fg);
   color: var(--bg);
   border: 1px solid var(--fg);
-  font: 600 14px/1 var(--body);
+  font: 600 var(--t-small)/1 var(--body);
   letter-spacing: .06em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -354,7 +361,7 @@ figcaption {
 .btn.sm {
   height: 40px;
   padding: 0 18px;
-  font-size: 13px;
+  font-size: var(--t-label);
 }
 
 /* The main button clips the gleam that crosses it (see Motion). */
@@ -365,7 +372,7 @@ figcaption {
 
 /* Gold text link */
 .more {
-  font: 600 13px/1 var(--body);
+  font: 600 var(--t-label)/1 var(--body);
   letter-spacing: .06em;
   text-transform: uppercase;
   color: var(--accent);
@@ -408,7 +415,7 @@ figcaption {
   gap: 28px;
   flex-wrap: wrap;
   margin-top: 28px;
-  font-size: 20px;
+  font-size: var(--t-lead);
 }
 
 .reach a:hover {
@@ -489,7 +496,7 @@ figcaption {
   display: flex;
   gap: 26px;
   margin-left: auto;
-  font-size: 15px;
+  font-size: var(--t-text);
   color: var(--mute);
 }
 
@@ -501,7 +508,7 @@ figcaption {
 .menu-btn {
   display: none;
   margin-left: auto;
-  font: 600 13px/1 var(--body);
+  font: 600 var(--t-label)/1 var(--body);
   letter-spacing: .08em;
   text-transform: uppercase;
   padding: 14px 0;
@@ -847,13 +854,13 @@ figcaption {
 .terms dd,
 .facts dt {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--t-text);
   color: var(--mute);
 }
 
 .facts dd {
   margin: 0;
-  font-size: 18px;
+  font-size: var(--t-body);
 }
 
 .facts dt {
@@ -1031,7 +1038,7 @@ figcaption {
   }
 
   .grid3.five .card h3 {
-    font-size: 18px;
+    font-size: var(--t-body);
     margin-top: 12px;
     overflow-wrap: anywhere;
   }
@@ -1042,7 +1049,7 @@ figcaption {
   }
 
   .grid3.five .card p {
-    font-size: 14px;
+    font-size: var(--t-small);
     margin-top: 4px;
   }
 }
@@ -1095,7 +1102,7 @@ figcaption {
 
 .card p {
   color: var(--mute);
-  font-size: 17px;
+  font-size: var(--t-body);
   margin-top: 8px;
 }
 
@@ -1151,7 +1158,7 @@ figcaption {
   }
 
   .grid3.five .card p {
-    font-size: 14px;
+    font-size: var(--t-small);
   }
 
   .grid3.five .card p span {
@@ -1237,7 +1244,7 @@ figcaption {
 }
 
 .q figcaption {
-  font-size: 16px;
+  font-size: var(--t-text);
   color: var(--mute);
 }
 
@@ -1257,7 +1264,7 @@ figcaption {
 }
 
 .q.big figcaption {
-  font-size: 17px;
+  font-size: var(--t-body);
 }
 
 /* What people say: one quote at a time, a photo from that venue beside it
@@ -1362,7 +1369,7 @@ html.js .rot.on .rot-slide.cur {
    ========================================================================== */
 
 .prose p {
-  font-size: 19px;
+  font-size: var(--t-body);
   line-height: 1.6;
   max-width: 66ch;
   text-wrap: pretty;
@@ -1456,7 +1463,7 @@ html.js .rot.on .rot-slide.cur {
   align-items: center;
   gap: 24px;
   padding: 24px 0;
-  font: 600 20px/1.3 var(--body);
+  font: 600 var(--t-lead)/1.3 var(--body);
   cursor: pointer;
 }
 
@@ -1529,7 +1536,7 @@ html.js .rot.on .rot-slide.cur {
 
 .deck-note {
   margin-top: 20px;
-  font-size: 16px;
+  font-size: var(--t-text);
 }
 
 
@@ -1634,7 +1641,7 @@ html.js .rot.on .rot-slide.cur {
 }
 
 .f label {
-  font-size: 14px;
+  font-size: var(--t-small);
   color: var(--mute);
 }
 
@@ -1650,7 +1657,7 @@ html.js .rot.on .rot-slide.cur {
   border: 1px solid var(--line-strong);
   border-radius: 0;
   padding: 14px;
-  font-size: 17px;
+  font-size: var(--t-body);
   color: var(--fg);
   appearance: none;
 }
@@ -1676,7 +1683,7 @@ html.js .rot.on .rot-slide.cur {
 
 /* The reason sits under the field itself, so it is on screen wherever the form is scrolled */
 .f .err {
-  font-size: 14px;
+  font-size: var(--t-small);
   color: #ff8a8a;
 }
 
@@ -1693,7 +1700,7 @@ html.js .rot.on .rot-slide.cur {
 }
 
 .status {
-  font-size: 15px;
+  font-size: var(--t-text);
   color: var(--mute);
 }
 
@@ -1749,7 +1756,7 @@ html.js .rot.on .rot-slide.cur {
 
 .hl p {
   color: var(--mute);
-  font-size: 16px;
+  font-size: var(--t-text);
   margin-top: 12px;
 }
 
@@ -1760,7 +1767,7 @@ html.js .rot.on .rot-slide.cur {
 /* Phone: the venue and year under a headliner stay on fewer lines */
 @media (max-width: 700px) {
   .hl p {
-    font-size: 14px;
+    font-size: var(--t-small);
     margin-top: 8px;
   }
 }
@@ -1819,7 +1826,7 @@ html.js .rot.on .rot-slide.cur {
 
 .rc p {
   color: var(--mute);
-  font-size: 16px;
+  font-size: var(--t-text);
   margin-top: 8px;
 }
 
@@ -1908,11 +1915,11 @@ html.js .rot.on .rot-slide.cur {
   }
 
   .rc.sm h3 {
-    font-size: 19px;
+    font-size: var(--t-lead);
   }
 
   .rc.sm p {
-    font-size: 15px;
+    font-size: var(--t-text);
     margin-top: 4px;
   }
 }
@@ -1947,7 +1954,7 @@ html.js .rot.on .rot-slide.cur {
 
 .press-links {
   margin-top: 48px;
-  font-size: 16px;
+  font-size: var(--t-text);
   max-width: 900px;
 }
 
@@ -2132,7 +2139,7 @@ html.js .rot.on .rot-slide.cur {
 
 .vids figcaption {
   margin-top: 10px;
-  font-size: 15px;
+  font-size: var(--t-text);
 }
 
 .vids.tall {
@@ -2239,7 +2246,7 @@ html.js .rot.on .rot-slide.cur {
 
 .media-grid figcaption {
   margin-top: 10px;
-  font-size: 14px;
+  font-size: var(--t-small);
 }
 
 .media-grid figcaption a {
@@ -2465,7 +2472,7 @@ html.js .rot.on .rot-slide.cur {
 
 .vcap {
   margin-top: 16px;
-  font-size: 16px;
+  font-size: var(--t-text);
 }
 
 /* Set page body */
@@ -2500,12 +2507,12 @@ html.js .rot.on .rot-slide.cur {
 
 .sets a div p {
   color: var(--mute);
-  font-size: 15px;
+  font-size: var(--t-text);
   margin-top: 6px;
 }
 
 .sets .date {
-  font-size: 14px;
+  font-size: var(--t-small);
   color: var(--mute);
 }
 
@@ -2546,7 +2553,7 @@ html.js .rot.on .rot-slide.cur {
 
 .setcard p {
   color: var(--mute);
-  font-size: 16px;
+  font-size: var(--t-text);
   margin-top: 8px;
 }
 
@@ -2580,7 +2587,7 @@ html.js .rot.on .rot-slide.cur {
 .tabs a {
   padding: 18px 0 16px;
   color: var(--mute);
-  font-size: 15px;
+  font-size: var(--t-text);
   white-space: nowrap;
   border-bottom: 2px solid transparent;
 }
@@ -2662,11 +2669,11 @@ html.js .rot.on .rot-slide.cur {
 
 .pkbody p {
   color: var(--mute);
-  font-size: 16px;
+  font-size: var(--t-text);
 }
 
 .pkbody .items {
-  font-size: 15px;
+  font-size: var(--t-text);
   color: #8f8f8f;
 }
 
@@ -2681,7 +2688,7 @@ html.js .rot.on .rot-slide.cur {
 }
 
 .pkbody .price span {
-  font: 400 14px var(--body);
+  font: 400 var(--t-small) var(--body);
   color: var(--mute);
 }
 
@@ -2769,13 +2776,13 @@ html.js .rot.on .rot-slide.cur {
 }
 
 .gear h3 {
-  font-size: 20px;
+  font-size: var(--t-lead);
   margin-top: 16px;
 }
 
 .gear .meta {
   color: var(--mute);
-  font-size: 15px;
+  font-size: var(--t-text);
   margin-top: 6px;
   flex: 1;
 }
@@ -2789,12 +2796,12 @@ html.js .rot.on .rot-slide.cur {
 }
 
 .gear .price span {
-  font: 400 14px var(--body);
+  font: 400 var(--t-small) var(--body);
   color: var(--mute);
 }
 
 .gear .qty {
-  font-size: 13px;
+  font-size: var(--t-label);
   color: #8a8a8a;
   margin-top: 10px;
   padding-bottom: 18px;
@@ -2802,7 +2809,7 @@ html.js .rot.on .rot-slide.cur {
 
 @media (max-width: 700px) {
   .gear h3 {
-    font-size: 17px;
+    font-size: var(--t-body);
   }
 
   .gear .row {
@@ -2845,7 +2852,7 @@ html.js .rot.on .rot-slide.cur {
   align-items: center;
   border-top: 1px solid var(--line);
   padding: 14px 0;
-  font-size: 16px;
+  font-size: var(--t-text);
 }
 
 .cart .line .n {
@@ -2868,7 +2875,7 @@ html.js .rot.on .rot-slide.cur {
 }
 
 .total span {
-  font: 400 14px var(--body);
+  font: 400 var(--t-small) var(--body);
   color: var(--mute);
 }
 
@@ -2987,7 +2994,7 @@ html.js .rot.on .rot-slide.cur {
 .foot {
   border-top: 1px solid var(--line);
   padding: 64px 0 32px;
-  font-size: 15px;
+  font-size: var(--t-text);
   color: var(--mute);
 }
 
@@ -3013,7 +3020,7 @@ html.js .rot.on .rot-slide.cur {
 }
 
 .foot .reach {
-  font-size: 16px;
+  font-size: var(--t-text);
   flex-direction: column;
   gap: 6px;
   color: var(--fg);
@@ -3031,7 +3038,7 @@ html.js .rot.on .rot-slide.cur {
 
 .copy {
   margin-top: 56px;
-  font-size: 13px;
+  font-size: var(--t-label);
 }
 
 @media (max-width: 1080px) {
