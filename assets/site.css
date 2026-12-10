@@ -2551,11 +2551,14 @@ html.js .rot.on .rot-slide.cur {
   gap: 56px 32px;
 }
 
-.setcard h3 {
+/* a set's title is the page's second-level heading, drawn at card-title size */
+.setcard h2 {
   margin-top: 20px;
+  font-size: var(--h3);
+  line-height: 1.1;
 }
 
-.setcard a:hover h3 {
+.setcard a:hover h2 {
   color: var(--accent);
 }
 
